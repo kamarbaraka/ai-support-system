@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS jai_ticket_class (
+    jai_ticket_class_id BIGSERIAL PRIMARY KEY ,
+    name VARCHAR(70) UNIQUE NOT NULL ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE jai_ticket (
+    ticket_id BIGSERIAL PRIMARY KEY ,
+    ticket_class_id BIGINT REFERENCES jai_ticket_class(jai_ticket_class_id) NOT NULL ,
+    issue TEXT NOT NULL ,
+    email VARCHAR(70) NOT NULL ,
+    processing BOOLEAN NOT NULL DEFAULT FALSE,
+    processed BOOLEAN NOT NULL DEFAULT FALSE,
+    processed_on TIMESTAMPTZ ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE
+);
